@@ -608,8 +608,8 @@
     <div class="evento-bloque">
       <p class="fecha">Sábado 6 de febrero de 2027</p>
       <p class="detalle">4:00 p.m.</p>
-      <a class="direccion" href="https://www.google.com/maps/search/?api=1&amp;query=10+Poniente+503+Barrio+San+Miguel+Amozoc+Puebla" target="_blank" rel="noopener">
-        10 Poniente 503, Barrio San Miguel<br>Amozoc, Puebla
+      <a class="direccion" href="https://maps.app.goo.gl/fpbU271ya2RFrELP6" target="_blank" rel="noopener">
+        Calle Miguel Hidalgo s/n<br>San Antonio Tecajetes, Puebla
       </a>
     </div>
     <!-- Para activar el botón: pega la dirección entre las comillas de DIRECCION_RECEPCION en el script de abajo -->
@@ -659,11 +659,12 @@
 
 <script>
   // ----- Dirección de la recepción (pega aquí la dirección o el enlace de Google Maps) -----
-  const DIRECCION_RECEPCION = '10 Poniente 503, Barrio San Miguel, Amozoc, Puebla';
+  const DIRECCION_RECEPCION = 'https://maps.app.goo.gl/fpbU271ya2RFrELP6';
 
   const btnRecepcion = document.getElementById('direccionRecepcion');
   if (DIRECCION_RECEPCION.trim() !== '') {
-    btnRecepcion.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(DIRECCION_RECEPCION.trim());
+    const valor = DIRECCION_RECEPCION.trim();
+    btnRecepcion.href = valor.startsWith('http') ? valor : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(valor);
   } else {
     btnRecepcion.textContent = 'Dirección próximamente';
     btnRecepcion.classList.add('pendiente');
